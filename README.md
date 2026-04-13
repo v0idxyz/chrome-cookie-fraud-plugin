@@ -123,7 +123,3 @@ If you find a new cookie name or value pattern in the wild, open a PR against `s
 ## Legal
 
 This tool detects fraud. Detecting fraud is legal. Committing fraud is not. If you are reading this README because you are the person who left the JSON file in the page source: hello. We see you. Please consider a different career.
-
----
-
-*Built as part of the [ClearTrust SafePixel](https://revbid.io) IVT detection infrastructure.*
