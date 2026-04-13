@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cookie Spoof Detector</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 13px;
+      width: 380px;
+      min-height: 80px;
+      background: #0f1117;
+      color: #e2e8f0;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 14px;
+      background: #1a1d27;
+      border-bottom: 1px solid #2d3148;
+    }
+
+    header .logo { font-size: 18px; }
+
+    header h1 {
+      font-size: 13px;
+      font-weight: 600;
+      color: #a0aec0;
+      letter-spacing: .03em;
+    }
+
+    #status-bar {
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-clean    { background: #1a2e1a; color: #68d391; }
+    .status-fraud    { background: #2d1515; color: #fc8181; }
+    .status-suspect  { background: #2d2015; color: #f6ad55; }
+    .status-scanning { background: #1a1d27; color: #718096; }
+
+    .status-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .status-clean  .status-dot { background: #68d391; }
+    .status-fraud  .status-dot { background: #fc8181; box-shadow: 0 0 6px #fc8181; }
+    .status-suspect .status-dot { background: #f6ad55; }
+    .status-scanning .status-dot { background: #718096; }
+
+    #findings-container {
+      max-height: 340px;
+      overflow-y: auto;
+      padding: 8px 0;
+    }
+
+    .finding {
+      padding: 8px 14px;
+      border-bottom: 1px solid #1e2235;
+    }
+
+    .finding:last-child { border-bottom: none; }
+
+    .finding-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 4px;
+    }
+
+    .finding-name {
+      font-weight: 600;
+      color: #fc8181;
+      font-size: 12px;
+    }
+
+    .finding-source {
+      font-size: 10px;
+      color: #4a5568;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+
+    .finding-value {
+      color: #a0aec0;
+      font-size: 11px;
+      margin-bottom: 5px;
+      word-break: break-all;
+    }
+
+    .finding-domain {
+      font-size: 10px;
+      color: #718096;
+      margin-bottom: 4px;
+    }
+
+    .signals {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .signal-tag {
+      font-size: 10px;
+      background: #2d3148;
+      color: #a0aec0;
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+
+    .signal-tag.name    { background: #3d1f1f; color: #fc8181; }
+    .signal-tag.value   { background: #3d2d1a; color: #f6ad55; }
+    .signal-tag.domain  { background: #1a2d3d; color: #63b3ed; }
+    .signal-tag.batch   { background: #2d1a3d; color: #b794f4; }
+
+    #history-btn {
+      width: 100%;
+      padding: 9px;
+      background: #1a1d27;
+      border: none;
+      border-top: 1px solid #2d3148;
+      color: #718096;
+      font-size: 11px;
+      cursor: pointer;
+      text-align: center;
+      letter-spacing: .04em;
+    }
+
+    #history-btn:hover { background: #1e2235; color: #a0aec0; }
+
+    #history-view {
+      display: none;
+      padding: 8px 14px;
+      max-height: 340px;
+      overflow-y: auto;
+    }
+
+    .hist-entry {
+      padding: 6px 0;
+      border-bottom: 1px solid #1e2235;
+      font-size: 11px;
+    }
+
+    .hist-entry:last-child { border-bottom: none; }
+
+    .hist-host { color: #a0aec0; font-weight: 600; }
+    .hist-verdict-fraud   { color: #fc8181; }
+    .hist-verdict-suspect { color: #f6ad55; }
+    .hist-time { color: #4a5568; float: right; }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #2d3148; border-radius: 2px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <span class="logo">🍪</span>
+  <h1>Cookie Spoof Detector</h1>
+</header>
+
+<div id="status-bar" class="status-scanning">
+  <div class="status-dot"></div>
+  <span id="status-text">Scanning…</span>
+</div>
+
+<div id="findings-container"></div>
+
+<button id="history-btn">▸ Detection History</button>
+<div id="history-view"></div>
+
+<script src="src/popup.js"></script>
+</body>
+</html>
